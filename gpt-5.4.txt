@@ -1,0 +1,2281 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `c10cbef9-b9ba-4203-84f8-3fa9c246b6ed`  
+> - **Started:** 4/23/2026, 2:04:43 AM  
+> - **Duration:** 1m 16s  
+> - **Exported:** 4/23/2026, 2:06:00 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_445a8223.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### 💬 Copilot
+
+I'll read the task instructions and inspect the relevant repo state before making changes.
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_445a8223.txt.**
+
+/tmp/prompt_445a8223.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/werkzeug
+7. - Local repo: /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo  (read & edit files here)
+8. - Docker container: bugbash-bb3fe6d9  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Error page HTML structure seems to have changed after upgrading
+12. 
+13. Hi,
+14. 
+15. I just upgraded werkzeug to the latest version and noticed that the HTML generated for error pages (like 404 Not Found, 400 Bad Request, etc.) looks different from what it used to be. I have a monitoring tool that scrapes our error pages to extract status information, and it started failing after the upgrade.
+16. 
+17. The tool was matching the beginning of the error page to identify it as a werkzeug-generated error response, and that matching stopped working. The overall page still renders in the browser, but the markup at the top of the page has changed in some way that breaks our automated parsing.
+18. 
+19. We rely on a stable error page format for a few things in our deployment pipeline — we have a health check that looks at the raw HTML of certain error responses to determine if our app is responding correctly. After upgrading, those health checks started reporting false negatives.
+20. 
+21. I'm not sure what caused this — maybe a dependency update changed how the HTML is being generated? Or possibly some kind of HTML standards compliance change? The pages still look fine visually in a browser, but the raw source is definitely different from what it was before.
+22. 
+23. This is kind of a pain because we have several microservices that depend on the error page format being predictable. Is this an intentional change? If so, is there any way to opt back into the old format?
+24. 
+25. Thanks for looking into this!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-bb3fe6d9 bash -c "cd /repo && pip install -e '.[dev]'"
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-bb3fe6d9 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-bb3fe6d9 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 9s</sub>
+
+### ✅ `bash`
+
+**Check git status and env**
+
+$ git --no-pager status --short && git --no-pager branch --show-current && echo DEPS_IMAGE=${DEPS_IMAGE:-unset}
+
+```
+?? final_prompt.txt
+main
+DEPS_IMAGE=unset
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### 💬 Copilot
+
+I found the task scope; now I’m tracing where Werkzeug builds default error-page HTML so I can pinpoint the format change.
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "doctype|DOCTYPE|html\\>|description|get_body|HTTPException",
+  "path": "/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src",
+  "output_mode": "content",
+  "glob": "**/*.py",
+  "-n": true,
+  "head_limit": 200
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+Output too large to read at once (31.6 KB). Saved to: /tmp/copilot-tool-output-1776909900924-fsianc.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/http.py:285:        dump_options_header("text/html", {"charset": "UTF-8"})
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/http.py:286:        'text/html; charset=UTF-8'
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/http.py:400:    to `RFC
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo
+
+<details>
+<summary>52 matches</summary>
+
+```
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/testapp.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/http.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/user_agent.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/utils.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/_internal.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/security.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/test.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/urls.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/profiler.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/dispatcher.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/proxy_fix.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/http_proxy.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/lint.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/middleware/shared_data.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/serving.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/local.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/formparser.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/response.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/utils.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/request.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/http.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/sansio/multipart.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/wsgi.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/_reloader.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/cache_control.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/headers.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/range.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/file_storage.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/debug/console.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/accept.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/debug/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/auth.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/debug/repr.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/etag.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/structures.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/csp.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/datastructures/mixins.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/debug/tbtools.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/map.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/exceptions.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/matcher.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/converters.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/routing/rules.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/wrappers/request.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/wrappers/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/wrappers/response.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/CHANGES.rst.**
+
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/CHANGES.rst (lines 1-220)
+
+<details>
+<summary>220 lines</summary>
+
+```
+1. .. currentmodule:: werkzeug
+2. 
+3. Version 3.2.0
+4. -------------
+5. 
+6. -   Drop support for Python 3.9. :pr:`3098`
+7. -   Remove previous deprecated code: :pr:`3099`
+8. 
+9.     -   ``OrderedMultiDict`` and ``ImmutableOrderedMultiDict are removed.
+10.         The base ``MultiDict`` already retains order.
+11. 
+12. -   Minimum required version of MarkupSafe is 3.0.3.
+13. -   Minimum supported version of Watchdog is 6.0.
+14. -   The CSP ``prefetch_src``, ``navigate_to``, and ``plugin_types`` properties
+15.     are deprecated. Their corresponding directives have been deprecated or
+16.     removed from the spec. :pr:`3114`
+17. -   All structured header classes in ``werkzeug.datastructures`` have a
+18.     ``from_header`` class method, and a ``to_header`` method. Corresponding
+19.     parsing functions in ``werkzeug.http`` are deprecated: ``dump_csp_header``,
+20.     ``parse_accept_header``, ``parse_cache_control_header``,
+21.     ``parse_content_range_header``, ``parse_csp_header``, ``parse_etags``,
+22.     ``parse_if_range_header``, ``parse_range_header``, ``parse_set_header``.
+23.     This improves typing and reduces circular imports. :pr:`3116`
+24. -   ``HTTP_STATUS_CODES`` is deprecated. Use Python's built-in
+25.     ``http.HTTPStatus`` instead. Reason phrases use the more common title case
+26.     rather than upper case. :pr:`3139`
+27. -   The ``content_md5`` header property on ``Request`` and ``Response`` is
+28.     deprecated. The header has not been used for a long time. :pr:`3158`
+29. -   The ``pragma`` header property on ``Request`` is deprecated. The header has
+30.     been officially deprecated for a long time. :pr:`3160`
+31. -   The ``accept_charsets`` header property on ``Request``, and the
+32.     ``CharsetAccept`` class, are deprecated. The header has not been used for a
+33.     long time. :pr:`3161`
+34. -   ``redirect`` returns a ``303`` status code by default instead of ``302``.
+35.     This tells the client to always switch to ``GET``, rather than only
+36.     switching ``POST`` to ``GET``. This preserves the current behavior of
+37.     ``GET`` and ``POST`` redirects, and is also correct for frontend libraries
+38.     such as HTMX. :pr:`3092`
+39. -   The test client clears more request body information when a redirect
+40.     switches to ``GET``. :pr:`3092`
+41. -   The test client only switches ``301`` and ``302`` redirects to ``GET`` if
+42.     the request was ``POST``. :pr:`3092`
+43. -   The test client does not handle ``305`` as a redirect, as it is no longer
+44.     part of the HTTP spec. :pr:`3092`
+45. -   ``EnvironBuilder.close`` closes all open files in ``files`` rather than only
+46.     the first for each key. :pr:`3092`
+47. -   ``EnvironBuilder`` can be used as a ``with`` context manager. :pr:`3101`
+48. -   ``EnvironBuilder.files.add_file`` will detect the filename when passing an
+49.     IO object. :pr:`3101`
+50. -   Added the ``EnvironBuilder.files.close`` method to close all files.
+51.     ``EnvironBuilder.files.clear`` will call ``close``. :pr:`3101`
+52. -   ``Map`` takes a ``subdomain_matching`` parameter to disable subdomain
+53.     matching. In ``bind_to_environ``, the ``server_name`` parameter is not used
+54.     if ``host_matching`` is enabled. If ``default_subdomain`` is set, it is used
+55.     if a subdomain could not be determined. :issue:`3005`
+56. -   If a request object is passed to ``Map.bind_to_environ``, the host is
+57.     validated against ``request.trusted_hosts``. An invalid host will raise a
+58.     400 error. :issue:`3007`
+59. -   Watchdog reloader is more efficient at ignoring events. :issue:`3090`
+60. -   If multipart parsing fails after some files have already been parsed, they
+61.     are closed to prevent a ``ResourceWarning``. :pr:`3101`
+62. -   ``SpooledTemporaryFile`` is always used for multipart file parsing.
+63.     :pr:`3101`
+64. -   Raise a ``DuplicateRuleError`` when attempting to add a rule to a map with
+65.     an equal rule. :issue:`3037`
+66. -   Add ``Request.sec_fetch_site``, ``sec_fetch_mode``, ``sec_fetch_user``, and
+67.     ``sec_fetch_dest`` header properties. :pr:`3082`
+68. -   ``Response.make_conditional`` sets the ``Accept-Ranges`` header even if it
+69.     is not a satisfiable range request. :issue:`3108`
+70. -   ``Request.host``, ``get_host``, and ``host_is_trusted`` validate the
+71.     characters of the value. An empty value is no longer allowed. A Unix socket
+72.     server address is ignored. The ``trusted_list`` argument to
+73.     ``host_is_trusted`` is optional. :pr:`3113`
+74. -   Added properties for the ``required_trusted_types_for``, ``trusted_types``,
+75.     and ``upgrade_insecure_requests`` CSP directives. :pr:`3114`
+76. -   The development server does not send an extra ``100 Continue`` response, as
+77.     Python's base server already sends it. :issue:`3138`
+78. -   The float URL converter does not produce scientific notation. :issue:`3146`
+79. 
+80. 
+81. Version 3.1.8
+82. -------------
+83. 
+84. Released 2026-04-02
+85. 
+86. -   ``Request.host`` and ``get_host`` return the empty string if the header is
+87.     missing or has invalid characters. :issue:`3142`
+88. 
+89. 
+90. Version 3.1.7
+91. -------------
+92. 
+93. Released 2026-03-23
+94. 
+95. -   ``parse_list_header`` preserves partially quoted items, discards empty
+96.     items, and returns empty for unclosed quoted values. :pr:`3128`
+97. -   ``WWWAuthenticate.to_header`` does not produce a trailing space when there
+98.     are no parameters. :issue:`3127`
+99. -   ``Transfer-Encoding`` is parsed as a set. :pr:`3134`
+100. -   ``Request.host``, ``get_host``, and ``host_is_trusted`` validate the
+101.     characters of the value. An empty value is no longer allowed. A Unix socket
+102.     server address is ignored. The ``trusted_list`` argument to
+103.     ``host_is_trusted`` is optional. :pr:`3113`
+104. -   Fix multipart form parser handling of newline at boundary. :issue:`3088`
+105. -   ``Response.make_conditional`` sets the ``Accept-Ranges`` header even if it
+106.     is not a satisfiable range request. :issue:`3108`
+107. -   ``merge_slashes`` merges any number of consecutive slashes. :issue:`3121`
+108. 
+109. 
+110. Version 3.1.6
+111. -------------
+112. 
+113. Released 2026-02-19
+114. 
+115. -   ``safe_join`` on Windows does not allow special devices names in
+116.     multi-segment paths. :ghsa:`29vq-49wr-vm6x`
+117. -   ``Response.make_conditional`` sets the ``Accept-Ranges`` header even if it
+118.     is not a satisfiable range request. :issue:`3108`
+119. 
+120. 
+121. Version 3.1.5
+122. -------------
+123. 
+124. Released 2026-01-08
+125. 
+126. -   ``safe_join`` on Windows does not allow more special device names, regardless
+127.     of extension or surrounding spaces. :ghsa:`87hc-h4r5-73f7`
+128. -   The multipart form parser handles a ``\r\n`` sequence at a chunk boundary.
+129.     This fixes the previous attempt, which caused incorrect content lengths.
+130.     :issue:`3065` :issue:`3077`
+131. -   Fix ``AttributeError`` when initializing ``DebuggedApplication`` with
+132.     ``pin_security=False``. :issue:`3075`
+133. 
+134. 
+135. Version 3.1.4
+136. -------------
+137. 
+138. Released 2025-11-28
+139. 
+140. -   ``safe_join`` on Windows does not allow special device names. This prevents
+141.     reading from these when using `send_from_directory`. ``secure_filename``
+142.     already prevented writing to these. :ghsa:`hgf8-39gv-g3f2`
+143. -   The debugger pin fails after 10 attempts instead of 11. :pr:`3020`
+144. -   The multipart form parser handles a ``\r\n`` sequence at a chunk boundary.
+145.     :issue:`3065`
+146. -   Improve CPU usage during Watchdog reloader. :issue:`3054`
+147. -   `Request.json` annotation is more accurate. :issue:`3067`
+148. -   Traceback rendering handles when the line number is beyond the available
+149.     source lines. :issue:`3044`
+150. -   `HTTPException.get_response` annotation and doc better conveys the
+151.     distinction between WSGI and sans-IO responses. :issue:`3056`
+152. 
+153. 
+154. Version 3.1.3
+155. -------------
+156. 
+157. Released 2024-11-08
+158. 
+159. -   Initial data passed to ``MultiDict`` and similar interfaces only accepts
+160.     ``list``, ``tuple``, or ``set`` when passing multiple values. It had been
+161.     changed to accept any ``Collection``, but this matched types that should be
+162.     treated as single values, such as ``bytes``. :issue:`2994`
+163. -   When the ``Host`` header is not set and ``Request.host`` falls back to the
+164.     WSGI ``SERVER_NAME`` value, if that value is an IPv6 address it is wrapped
+165.     in ``[]`` to match the ``Host`` header. :issue:`2993`
+166. 
+167. 
+168. Version 3.1.2
+169. -------------
+170. 
+171. Released 2024-11-04
+172. 
+173. -   Improve type annotation for ``TypeConversionDict.get`` to allow the ``type``
+174.     parameter to be a callable. :issue:`2988`
+175. -   ``Headers`` does not inherit from ``MutableMapping``, as it is does not
+176.     exactly match that interface. :issue:`2989`
+177. 
+178. 
+179. Version 3.1.1
+180. -------------
+181. 
+182. Released 2024-11-01
+183. 
+184. -   Fix an issue that caused ``str(Request.headers)`` to always appear empty.
+185.     :issue:`2985`
+186. 
+187. 
+188. Version 3.1.0
+189. -------------
+190. 
+191. Released 2024-10-31
+192. 
+193. -   Drop support for Python 3.8. :pr:`2966`
+194. -   Remove previously deprecated code. :pr:`2967`
+195. -   ``Request.max_form_memory_size`` defaults to 500kB instead of unlimited.
+196.     Non-file form fields over this size will cause a ``RequestEntityTooLarge``
+197.     error. :issue:`2964`
+198. -   ``OrderedMultiDict`` and ``ImmutableOrderedMultiDict`` are deprecated.
+199.     Use ``MultiDict`` and ``ImmutableMultiDict`` instead. :issue:`2968`
+200. -   Behavior of properties on ``request.cache_control`` and
+201.     ``response.cache_control`` has been significantly adjusted.
+202. 
+203.     -   Dict values are always ``str | None``. Setting properties will convert
+204.         the value to a string. Setting a property to ``False`` is equivalent to
+205.         setting it to ``None``. Getting typed properties will return ``None`` if
+206.         conversion raises ``ValueError``, rather than the string. :issue:`2980`
+207.     -   ``max_age`` is ``None`` if present without a value, rather than ``-1``.
+208.         :issue:`2980`
+209.     -   ``no_cache`` is a boolean for requests, it is ``True`` instead of
+210.         ``"*"`` when present. It remains a string for responses. :issue:`2980`
+211.     -   ``max_stale`` is ``True`` if present without a value, rather
+212.         than ``"*"``. :issue:`2980`
+213.     -   ``no_transform`` is a boolean. Previously it was mistakenly always
+214.         ``None``. :issue:`2881`
+215.     -   ``min_fresh`` is ``None`` if present without a value, rather than
+216.         ``"*"``. :issue:`2881`
+217.     -   ``private`` is ``True`` if present without a value, rather than ``"*"``.
+218.         :issue:`2980`
+219.     -   Added the ``must_understand`` property. :issue:`2881`
+220.     -   Added the ``stale_while_revalidate``, and ``stale_if_error``
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py (lines 1-260)
+
+<details>
+<summary>260 lines</summary>
+
+```
+1. """Implements a number of Python exceptions which can be raised from within
+2. a view to trigger a standard HTTP non-200 response.
+3. 
+4. Usage Example
+5. -------------
+6. 
+7. .. code-block:: python
+8. 
+9.     from werkzeug.wrappers.request import Request
+10.     from werkzeug.exceptions import HTTPException, NotFound
+11. 
+12.     def view(request):
+13.         raise NotFound()
+14. 
+15.     @Request.application
+16.     def application(request):
+17.         try:
+18.             return view(request)
+19.         except HTTPException as e:
+20.             return e
+21. 
+22. As you can see from this example those exceptions are callable WSGI
+23. applications. However, they are not Werkzeug response objects. You
+24. can get a response object by calling ``get_response()`` on a HTTP
+25. exception.
+26. 
+27. Keep in mind that you may have to pass an environ (WSGI) or scope
+28. (ASGI) to ``get_response()`` because some errors fetch additional
+29. information relating to the request.
+30. 
+31. If you want to hook in a different exception page to say, a 404 status
+32. code, you can add a second except for a specific subclass of an error:
+33. 
+34. .. code-block:: python
+35. 
+36.     @Request.application
+37.     def application(request):
+38.         try:
+39.             return view(request)
+40.         except NotFound as e:
+41.             return not_found(request)
+42.         except HTTPException as e:
+43.             return e
+44. 
+45. """
+46. 
+47. from __future__ import annotations
+48. 
+49. import typing as t
+50. from datetime import datetime
+51. from http import HTTPStatus
+52. 
+53. from markupsafe import escape
+54. from markupsafe import Markup
+55. 
+56. from ._internal import _get_environ
+57. 
+58. if t.TYPE_CHECKING:
+59.     from _typeshed.wsgi import StartResponse
+60.     from _typeshed.wsgi import WSGIEnvironment
+61. 
+62.     from .datastructures import WWWAuthenticate
+63.     from .sansio.response import Response as SansIOResponse
+64.     from .wrappers.request import Request as WSGIRequest
+65.     from .wrappers.response import Response as WSGIResponse
+66. 
+67. 
+68. class HTTPException(Exception):
+69.     """The base class for all HTTP exceptions. This exception can be called as a WSGI
+70.     application to render a default error page or you can catch the subclasses
+71.     of it independently and render nicer error messages.
+72. 
+73.     .. versionchanged:: 2.1
+74.         Removed the ``wrap`` class method.
+75.     """
+76. 
+77.     code: int | None = None
+78.     description: str | None = None
+79. 
+80.     def __init__(
+81.         self,
+82.         description: str | None = None,
+83.         response: SansIOResponse | None = None,
+84.     ) -> None:
+85.         super().__init__()
+86.         if description is not None:
+87.             self.description = description
+88.         self.response = response
+89. 
+90.     @property
+91.     def name(self) -> str:
+92.         """The status name."""
+93.         try:
+94.             return HTTPStatus(self.code or 0).phrase
+95.         except ValueError:
+96.             return "Unknown"
+97. 
+98.     def get_description(
+99.         self,
+100.         environ: WSGIEnvironment | None = None,
+101.         scope: dict[str, t.Any] | None = None,
+102.     ) -> str:
+103.         """Get the description."""
+104.         if self.description is None:
+105.             description = ""
+106.         else:
+107.             description = self.description
+108. 
+109.         description = escape(description).replace("\n", Markup("<br>"))
+110.         return f"<p>{description}</p>"
+111. 
+112.     def get_body(
+113.         self,
+114.         environ: WSGIEnvironment | None = None,
+115.         scope: dict[str, t.Any] | None = None,
+116.     ) -> str:
+117.         """Get the HTML body."""
+118.         return (
+119.             "<!doctype html>\n"
+120.             '<html lang="en">\n'
+121.             f"<title>{self.code} {escape(self.name)}</title>\n"
+122.             "<body>\n"
+123.             f"<h1>{escape(self.name)}</h1>\n"
+124.             f"{self.get_description(environ)}\n"
+125.             "</body>\n"
+126.         )
+127. 
+128.     def get_headers(
+129.         self,
+130.         environ: WSGIEnvironment | None = None,
+131.         scope: dict[str, t.Any] | None = None,
+132.     ) -> list[tuple[str, str]]:
+133.         """Get a list of headers."""
+134.         return [("Content-Type", "text/html; charset=utf-8")]
+135. 
+136.     @t.overload
+137.     def get_response(
+138.         self,
+139.         environ: WSGIEnvironment | WSGIRequest | None = ...,
+140.         scope: None = None,
+141.     ) -> WSGIResponse: ...
+142.     @t.overload
+143.     def get_response(
+144.         self,
+145.         environ: None = None,
+146.         scope: dict[str, t.Any] = ...,
+147.     ) -> SansIOResponse: ...
+148.     def get_response(
+149.         self,
+150.         environ: WSGIEnvironment | WSGIRequest | None = None,
+151.         scope: dict[str, t.Any] | None = None,
+152.     ) -> WSGIResponse | SansIOResponse:
+153.         """Get a response object.
+154. 
+155.         :param environ: A WSGI environ dict or request object. If given, may be
+156.             used to customize the response based on the request.
+157.         :param scope: An ASGI scope dict. If given, may be used to customize the
+158.             response based on the request.
+159.         :return: A WSGI :class:`werkzeug.wrappers.Response` if called without
+160.             arguments or with ``environ``. A sans-IO
+161.             :class:`werkzeug.sansio.Response` for ASGI if called with
+162.             ``scope``.
+163.         """
+164.         from .wrappers.response import Response
+165. 
+166.         if self.response is not None:
+167.             return self.response
+168.         if environ is not None:
+169.             environ = _get_environ(environ)
+170.         headers = self.get_headers(environ, scope)
+171.         return Response(self.get_body(environ, scope), self.code, headers)
+172. 
+173.     def __call__(
+174.         self, environ: WSGIEnvironment, start_response: StartResponse
+175.     ) -> t.Iterable[bytes]:
+176.         """Call the exception as WSGI application.
+177. 
+178.         :param environ: the WSGI environment.
+179.         :param start_response: the response callable provided by the WSGI
+180.                                server.
+181.         """
+182.         response = self.get_response(environ)
+183.         return response(environ, start_response)
+184. 
+185.     def __str__(self) -> str:
+186.         code = self.code if self.code is not None else "???"
+187.         return f"{code} {self.name}: {self.description}"
+188. 
+189.     def __repr__(self) -> str:
+190.         code = self.code if self.code is not None else "???"
+191.         return f"<{type(self).__name__} '{code}: {self.name}'>"
+192. 
+193. 
+194. class BadRequest(HTTPException):
+195.     """*400* `Bad Request`
+196. 
+197.     Raise if the browser sends something to the application the application
+198.     or server cannot handle.
+199.     """
+200. 
+201.     code = 400
+202.     description = (
+203.         "The browser (or proxy) sent a request that this server could not understand."
+204.     )
+205. 
+206. 
+207. class BadRequestKeyError(BadRequest, KeyError):
+208.     """An exception that is used to signal both a :exc:`KeyError` and a
+209.     :exc:`BadRequest`. Used by many of the datastructures.
+210.     """
+211. 
+212.     _description = BadRequest.description
+213.     #: Show the KeyError along with the HTTP error message in the
+214.     #: response. This should be disabled in production, but can be
+215.     #: useful in a debug mode.
+216.     show_exception = False
+217. 
+218.     def __init__(self, arg: object | None = None, *args: t.Any, **kwargs: t.Any):
+219.         super().__init__(*args, **kwargs)
+220. 
+221.         if arg is None:
+222.             KeyError.__init__(self)
+223.         else:
+224.             KeyError.__init__(self, arg)
+225. 
+226.     @property
+227.     def description(self) -> str:
+228.         if self.show_exception:
+229.             return f"{self._description}\n{KeyError.__name__}: {KeyError.__str__(self)}"
+230. 
+231.         return self._description
+232. 
+233.     @description.setter
+234.     def description(self, value: str) -> None:
+235.         self._description = value
+236. 
+237. 
+238. class ClientDisconnected(BadRequest):
+239.     """Internal exception that is raised if Werkzeug detects a disconnected
+240.     client.  Since the client is already gone at that point attempting to
+241.     send the error message to the client might not work and might ultimately
+242.     result in another exception in the server.  Mainly this is here so that
+243.     it is silenced by default as far as Werkzeug is concerned.
+244. 
+245.     Since disconnections cannot be reliably detected and are unspecified
+246.     by WSGI to a large extent this might or might not be raised if a client
+247.     is gone.
+248. 
+249.     .. versionadded:: 0.8
+250.     """
+251. 
+252. 
+253. class SecurityError(BadRequest):
+254.     """Raised if something triggers a security error.  This is otherwise
+255.     exactly like a bad request error.
+256. 
+257.     .. versionadded:: 0.9
+258.     """
+259. 
+260.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `rg`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "pattern": "get_body|get_description|DOCTYPE|doctype|html lang|html>",
+  "path": "/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py",
+  "output_mode": "content",
+  "-n": true,
+  "head_limit": 100
+}
+```
+
+</details>
+
+<details>
+<summary>6 lines</summary>
+
+```
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:98:    def get_description(
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:112:    def get_body(
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:119:            "<!doctype html>\n"
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:120:            '<html lang="en">\n'
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:124:            f"{self.get_description(environ)}\n"
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py:171:        return Response(self.get_body(environ, scope), self.code, headers)
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 27s</sub>
+
+### ✅ `bash`
+
+**Search history for HTML changes**
+
+$ git --no-pager log -S'<!doctype html>' -- src/werkzeug/exceptions.py --oneline --decorate -n 20 && echo '---' && git --no-pager log -S'<html lang=en>' -- src/werkzeug/exceptions.py --oneline --decorate -n 20
+
+<details>
+<summary>6 lines</summary>
+
+```
+commit 4eb58d71162b4a7002975204f260d5c68498b416
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 02:04:17 2026 +0000
+
+    Initial commit
+---
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### 💬 Copilot
+
+The rendering code is narrow: every default HTTP error page comes from `HTTPException.get_body`. I’m checking an older Werkzeug release to see exactly which top-of-page markup changed.
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `web_fetch`
+
+**https://raw.githubusercontent.com/pallets/werkzeug/3.1.3/src/werkzeug/exceptions.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "url": "https://raw.githubusercontent.com/pallets/werkzeug/3.1.3/src/werkzeug/exceptions.py",
+  "max_length": 12000
+}
+```
+
+</details>
+
+<details>
+<summary>295 lines</summary>
+
+```
+Content type text/plain; charset=utf-8 cannot be simplified to markdown. Here is the raw content:
+Contents of https://raw.githubusercontent.com/pallets/werkzeug/3.1.3/src/werkzeug/exceptions.py:
+"""Implements a number of Python exceptions which can be raised from within
+a view to trigger a standard HTTP non-200 response.
+
+Usage Example
+-------------
+
+.. code-block:: python
+
+    from werkzeug.wrappers.request import Request
+    from werkzeug.exceptions import HTTPException, NotFound
+
+    def view(request):
+        raise NotFound()
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except HTTPException as e:
+            return e
+
+As you can see from this example those exceptions are callable WSGI
+applications. However, they are not Werkzeug response objects. You
+can get a response object by calling ``get_response()`` on a HTTP
+exception.
+
+Keep in mind that you may have to pass an environ (WSGI) or scope
+(ASGI) to ``get_response()`` because some errors fetch additional
+information relating to the request.
+
+If you want to hook in a different exception page to say, a 404 status
+code, you can add a second except for a specific subclass of an error:
+
+.. code-block:: python
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except NotFound as e:
+            return not_found(request)
+        except HTTPException as e:
+            return e
+
+"""
+
+from __future__ import annotations
+
+import typing as t
+from datetime import datetime
+
+from markupsafe import escape
+from markupsafe import Markup
+
+from ._internal import _get_environ
+
+if t.TYPE_CHECKING:
+    from _typeshed.wsgi import StartResponse
+    from _typeshed.wsgi import WSGIEnvironment
+
+    from .datastructures import WWWAuthenticate
+    from .sansio.response import Response
+    from .wrappers.request import Request as WSGIRequest
+    from .wrappers.response import Response as WSGIResponse
+
+
+class HTTPException(Exception):
+    """The base class for all HTTP exceptions. This exception can be called as a WSGI
+    application to render a default error page or you can catch the subclasses
+    of it independently and render nicer error messages.
+
+    .. versionchanged:: 2.1
+        Removed the ``wrap`` class method.
+    """
+
+    code: int | None = None
+    description: str | None = None
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        super().__init__()
+        if description is not None:
+            self.description = description
+        self.response = response
+
+    @property
+    def name(self) -> str:
+        """The status name."""
+        from .http import HTTP_STATUS_CODES
+
+        return HTTP_STATUS_CODES.get(self.code, "Unknown Error")  # type: ignore
+
+    def get_description(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> str:
+        """Get the description."""
+        if self.description is None:
+            description = ""
+        else:
+            description = self.description
+
+        description = escape(description).replace("\n", Markup("<br>"))
+        return f"<p>{description}</p>"
+
+    def get_body(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> str:
+        """Get the HTML body."""
+        return (
+            "<!doctype html>\n"
+            "<html lang=en>\n"
+            f"<title>{self.code} {escape(self.name)}</title>\n"
+            f"<h1>{escape(self.name)}</h1>\n"
+            f"{self.get_description(environ)}\n"
+        )
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> list[tuple[str, str]]:
+        """Get a list of headers."""
+        return [("Content-Type", "text/html; charset=utf-8")]
+
+    def get_response(
+        self,
+        environ: WSGIEnvironment | WSGIRequest | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> Response:
+        """Get a response object.  If one was passed to the exception
+        it's returned directly.
+
+        :param environ: the optional environ for the request.  This
+                        can be used to modify the response depending
+                        on how the request looked like.
+        :return: a :class:`Response` object or a subclass thereof.
+        """
+        from .wrappers.response import Response as WSGIResponse  # noqa: F811
+
+        if self.response is not None:
+            return self.response
+        if environ is not None:
+            environ = _get_environ(environ)
+        headers = self.get_headers(environ, scope)
+        return WSGIResponse(self.get_body(environ, scope), self.code, headers)
+
+    def __call__(
+        self, environ: WSGIEnvironment, start_response: StartResponse
+    ) -> t.Iterable[bytes]:
+        """Call the exception as WSGI application.
+
+        :param environ: the WSGI environment.
+        :param start_response: the response callable provided by the WSGI
+                               server.
+        """
+        response = t.cast("WSGIResponse", self.get_response(environ))
+        return response(environ, start_response)
+
+    def __str__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"{code} {self.name}: {self.description}"
+
+    def __repr__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"<{type(self).__name__} '{code}: {self.name}'>"
+
+
+class BadRequest(HTTPException):
+    """*400* `Bad Request`
+
+    Raise if the browser sends something to the application the application
+    or server cannot handle.
+    """
+
+    code = 400
+    description = (
+        "The browser (or proxy) sent a request that this server could "
+        "not understand."
+    )
+
+
+class BadRequestKeyError(BadRequest, KeyError):
+    """An exception that is used to signal both a :exc:`KeyError` and a
+    :exc:`BadRequest`. Used by many of the datastructures.
+    """
+
+    _description = BadRequest.description
+    #: Show the KeyError along with the HTTP error message in the
+    #: response. This should be disabled in production, but can be
+    #: useful in a debug mode.
+    show_exception = False
+
+    def __init__(self, arg: object | None = None, *args: t.Any, **kwargs: t.Any):
+        super().__init__(*args, **kwargs)
+
+        if arg is None:
+            KeyError.__init__(self)
+        else:
+            KeyError.__init__(self, arg)
+
+    @property  # type: ignore
+    def description(self) -> str:
+        if self.show_exception:
+            return (
+                f"{self._description}\n"
+                f"{KeyError.__name__}: {KeyError.__str__(self)}"
+            )
+
+        return self._description
+
+    @description.setter
+    def description(self, value: str) -> None:
+        self._description = value
+
+
+class ClientDisconnected(BadRequest):
+    """Internal exception that is raised if Werkzeug detects a disconnected
+    client.  Since the client is already gone at that point attempting to
+    send the error message to the client might not work and might ultimately
+    result in another exception in the server.  Mainly this is here so that
+    it is silenced by default as far as Werkzeug is concerned.
+
+    Since disconnections cannot be reliably detected and are unspecified
+    by WSGI to a large extent this might or might not be raised if a client
+    is gone.
+
+    .. versionadded:: 0.8
+    """
+
+
+class SecurityError(BadRequest):
+    """Raised if something triggers a security error.  This is otherwise
+    exactly like a bad request error.
+
+    .. versionadded:: 0.9
+    """
+
+
+class BadHost(BadRequest):
+    """Raised if the submitted host is badly formatted.
+
+    .. versionadded:: 0.11.2
+    """
+
+
+class Unauthorized(HTTPException):
+    """*401* ``Unauthorized``
+
+    Raise if the user is not authorized to access a resource.
+
+    The ``www_authenticate`` argument should be used to set the
+    ``WWW-Authenticate`` header. This is used for HTTP basic auth and
+    other schemes. Use :class:`~werkzeug.datastructures.WWWAuthenticate`
+    to create correctly formatted values. Strictly speaking a 401
+    response is invalid if it doesn't provide at least one value for
+    this header, although real clients typically don't care.
+
+    :param description: Override the default message used for the body
+        of the response.
+    :param www-authenticate: A single value, or list of values, for the
+        WWW-Authenticate header(s).
+
+    .. versionchanged:: 2.0
+        Serialize multiple ``www_authenticate`` items into multiple
+        ``WWW-Authenticate`` headers, rather than joining them
+        into a single value, for better interoperability.
+
+    .. versionchanged:: 0.15.3
+        If the ``www_authenticate`` argument is not set, the
+        ``WWW-Authenticate`` header is not set.
+
+    .. versionchanged:: 0.15.3
+        The ``response`` argument was restored.
+
+    .. versionchanged:: 0.15.1
+        ``description`` was moved back as the first argument, restoring
+         its previous position.
+
+    .. versionchanged:: 0.15.0
+        ``www_authenticate`` was added as the first argument, ahead of
+        ``description``.
+    """
+
+    code = 401
+    description = (
+        "The server could not verify that you are authorized to access"
+        " the URL requested. You either supplied the wrong credentials"
+        " (e.g. a bad password), or your browser doesn't understand"
+        " how to supply the credentials required."
+    )
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+        www_authenticate: None | (WWWAuthenticate | t.Iterable[WWWAuthenticate]) = None,
+    ) -> None:
+        super().__init__(description, response)
+
+        from .datastructures import WWWAuthenticate
+
+        if isinstance(www_authenticate, WWWAuthenticate):
+            www_authenticate = (www_authenticate,)
+
+        self.www_authenticate = www_authenticate
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> list[tuple[str, str]]:
+        headers = super().get_headers(environ, scope)
+        if self.www_authenticate:
+            headers.extend(("WWW-Authenticate", str(x)) for x in self.www_authenticate)
+        return headers
+
+
+class Forbidden(HTTPException):
+    """*403* `Forbidden`
+
+    Raise if the user doesn't have the permission for the requested resource
+    but was authenticated.
+    """
+
+    code = 403
+    description = (
+        "You don't have the permission to access the requested"
+        " resource. It is either read-protected or not readable by the"
+        " server."
+    )
+
+
+class NotFound(HTTPException):
+    """*404* `Not Found`
+
+    Raise if a resource does not exist and never existed.
+    """
+
+    code = 404
+    description = (
+        "The requested URL was not found on the server. If you entered"
+        " the URL manually please check your spelling and try again."
+    )
+
+
+class MethodNotAllowed(HTTPException):
+    """*405* `Method Not Allowed`
+
+    Raise if the server used a method the resource does not handle.  For
+    example `POST` if the resource is view only.  Especially useful for REST.
+
+    The first argument for this exception should be a list of allowed methods.
+    Strictly speaking the response would be invalid if you don't provide valid
+    methods in the header which you can do with that list.
+    """
+
+    code = 405
+    description = "The method is not allowed for the requested URL."
+
+    def __init__(
+        self,
+        valid_methods: t.Iterable[str] | None = None,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        """Takes an optional list of valid http methods
+        starting with werkzeug 0.3 the list will be mandatory."""
+        super().__init__(description=description, response=response)
+        self.valid_methods = valid_methods
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+
+<note>Content truncated. Call the fetch tool with a start_index of 12000 to get more content.</note>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `web_fetch`
+
+**https://raw.githubusercontent.com/pallets/werkzeug/3.0.6/src/werkzeug/exceptions.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "url": "https://raw.githubusercontent.com/pallets/werkzeug/3.0.6/src/werkzeug/exceptions.py",
+  "max_length": 12000
+}
+```
+
+</details>
+
+<details>
+<summary>295 lines</summary>
+
+```
+Content type text/plain; charset=utf-8 cannot be simplified to markdown. Here is the raw content:
+Contents of https://raw.githubusercontent.com/pallets/werkzeug/3.0.6/src/werkzeug/exceptions.py:
+"""Implements a number of Python exceptions which can be raised from within
+a view to trigger a standard HTTP non-200 response.
+
+Usage Example
+-------------
+
+.. code-block:: python
+
+    from werkzeug.wrappers.request import Request
+    from werkzeug.exceptions import HTTPException, NotFound
+
+    def view(request):
+        raise NotFound()
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except HTTPException as e:
+            return e
+
+As you can see from this example those exceptions are callable WSGI
+applications. However, they are not Werkzeug response objects. You
+can get a response object by calling ``get_response()`` on a HTTP
+exception.
+
+Keep in mind that you may have to pass an environ (WSGI) or scope
+(ASGI) to ``get_response()`` because some errors fetch additional
+information relating to the request.
+
+If you want to hook in a different exception page to say, a 404 status
+code, you can add a second except for a specific subclass of an error:
+
+.. code-block:: python
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except NotFound as e:
+            return not_found(request)
+        except HTTPException as e:
+            return e
+
+"""
+
+from __future__ import annotations
+
+import typing as t
+from datetime import datetime
+
+from markupsafe import escape
+from markupsafe import Markup
+
+from ._internal import _get_environ
+
+if t.TYPE_CHECKING:
+    from _typeshed.wsgi import StartResponse
+    from _typeshed.wsgi import WSGIEnvironment
+
+    from .datastructures import WWWAuthenticate
+    from .sansio.response import Response
+    from .wrappers.request import Request as WSGIRequest
+    from .wrappers.response import Response as WSGIResponse
+
+
+class HTTPException(Exception):
+    """The base class for all HTTP exceptions. This exception can be called as a WSGI
+    application to render a default error page or you can catch the subclasses
+    of it independently and render nicer error messages.
+
+    .. versionchanged:: 2.1
+        Removed the ``wrap`` class method.
+    """
+
+    code: int | None = None
+    description: str | None = None
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        super().__init__()
+        if description is not None:
+            self.description = description
+        self.response = response
+
+    @property
+    def name(self) -> str:
+        """The status name."""
+        from .http import HTTP_STATUS_CODES
+
+        return HTTP_STATUS_CODES.get(self.code, "Unknown Error")  # type: ignore
+
+    def get_description(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> str:
+        """Get the description."""
+        if self.description is None:
+            description = ""
+        else:
+            description = self.description
+
+        description = escape(description).replace("\n", Markup("<br>"))
+        return f"<p>{description}</p>"
+
+    def get_body(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> str:
+        """Get the HTML body."""
+        return (
+            "<!doctype html>\n"
+            "<html lang=en>\n"
+            f"<title>{self.code} {escape(self.name)}</title>\n"
+            f"<h1>{escape(self.name)}</h1>\n"
+            f"{self.get_description(environ)}\n"
+        )
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> list[tuple[str, str]]:
+        """Get a list of headers."""
+        return [("Content-Type", "text/html; charset=utf-8")]
+
+    def get_response(
+        self,
+        environ: WSGIEnvironment | WSGIRequest | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> Response:
+        """Get a response object.  If one was passed to the exception
+        it's returned directly.
+
+        :param environ: the optional environ for the request.  This
+                        can be used to modify the response depending
+                        on how the request looked like.
+        :return: a :class:`Response` object or a subclass thereof.
+        """
+        from .wrappers.response import Response as WSGIResponse  # noqa: F811
+
+        if self.response is not None:
+            return self.response
+        if environ is not None:
+            environ = _get_environ(environ)
+        headers = self.get_headers(environ, scope)
+        return WSGIResponse(self.get_body(environ, scope), self.code, headers)
+
+    def __call__(
+        self, environ: WSGIEnvironment, start_response: StartResponse
+    ) -> t.Iterable[bytes]:
+        """Call the exception as WSGI application.
+
+        :param environ: the WSGI environment.
+        :param start_response: the response callable provided by the WSGI
+                               server.
+        """
+        response = t.cast("WSGIResponse", self.get_response(environ))
+        return response(environ, start_response)
+
+    def __str__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"{code} {self.name}: {self.description}"
+
+    def __repr__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"<{type(self).__name__} '{code}: {self.name}'>"
+
+
+class BadRequest(HTTPException):
+    """*400* `Bad Request`
+
+    Raise if the browser sends something to the application the application
+    or server cannot handle.
+    """
+
+    code = 400
+    description = (
+        "The browser (or proxy) sent a request that this server could "
+        "not understand."
+    )
+
+
+class BadRequestKeyError(BadRequest, KeyError):
+    """An exception that is used to signal both a :exc:`KeyError` and a
+    :exc:`BadRequest`. Used by many of the datastructures.
+    """
+
+    _description = BadRequest.description
+    #: Show the KeyError along with the HTTP error message in the
+    #: response. This should be disabled in production, but can be
+    #: useful in a debug mode.
+    show_exception = False
+
+    def __init__(self, arg: str | None = None, *args: t.Any, **kwargs: t.Any):
+        super().__init__(*args, **kwargs)
+
+        if arg is None:
+            KeyError.__init__(self)
+        else:
+            KeyError.__init__(self, arg)
+
+    @property  # type: ignore
+    def description(self) -> str:
+        if self.show_exception:
+            return (
+                f"{self._description}\n"
+                f"{KeyError.__name__}: {KeyError.__str__(self)}"
+            )
+
+        return self._description
+
+    @description.setter
+    def description(self, value: str) -> None:
+        self._description = value
+
+
+class ClientDisconnected(BadRequest):
+    """Internal exception that is raised if Werkzeug detects a disconnected
+    client.  Since the client is already gone at that point attempting to
+    send the error message to the client might not work and might ultimately
+    result in another exception in the server.  Mainly this is here so that
+    it is silenced by default as far as Werkzeug is concerned.
+
+    Since disconnections cannot be reliably detected and are unspecified
+    by WSGI to a large extent this might or might not be raised if a client
+    is gone.
+
+    .. versionadded:: 0.8
+    """
+
+
+class SecurityError(BadRequest):
+    """Raised if something triggers a security error.  This is otherwise
+    exactly like a bad request error.
+
+    .. versionadded:: 0.9
+    """
+
+
+class BadHost(BadRequest):
+    """Raised if the submitted host is badly formatted.
+
+    .. versionadded:: 0.11.2
+    """
+
+
+class Unauthorized(HTTPException):
+    """*401* ``Unauthorized``
+
+    Raise if the user is not authorized to access a resource.
+
+    The ``www_authenticate`` argument should be used to set the
+    ``WWW-Authenticate`` header. This is used for HTTP basic auth and
+    other schemes. Use :class:`~werkzeug.datastructures.WWWAuthenticate`
+    to create correctly formatted values. Strictly speaking a 401
+    response is invalid if it doesn't provide at least one value for
+    this header, although real clients typically don't care.
+
+    :param description: Override the default message used for the body
+        of the response.
+    :param www-authenticate: A single value, or list of values, for the
+        WWW-Authenticate header(s).
+
+    .. versionchanged:: 2.0
+        Serialize multiple ``www_authenticate`` items into multiple
+        ``WWW-Authenticate`` headers, rather than joining them
+        into a single value, for better interoperability.
+
+    .. versionchanged:: 0.15.3
+        If the ``www_authenticate`` argument is not set, the
+        ``WWW-Authenticate`` header is not set.
+
+    .. versionchanged:: 0.15.3
+        The ``response`` argument was restored.
+
+    .. versionchanged:: 0.15.1
+        ``description`` was moved back as the first argument, restoring
+         its previous position.
+
+    .. versionchanged:: 0.15.0
+        ``www_authenticate`` was added as the first argument, ahead of
+        ``description``.
+    """
+
+    code = 401
+    description = (
+        "The server could not verify that you are authorized to access"
+        " the URL requested. You either supplied the wrong credentials"
+        " (e.g. a bad password), or your browser doesn't understand"
+        " how to supply the credentials required."
+    )
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+        www_authenticate: None | (WWWAuthenticate | t.Iterable[WWWAuthenticate]) = None,
+    ) -> None:
+        super().__init__(description, response)
+
+        from .datastructures import WWWAuthenticate
+
+        if isinstance(www_authenticate, WWWAuthenticate):
+            www_authenticate = (www_authenticate,)
+
+        self.www_authenticate = www_authenticate
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict[str, t.Any] | None = None,
+    ) -> list[tuple[str, str]]:
+        headers = super().get_headers(environ, scope)
+        if self.www_authenticate:
+            headers.extend(("WWW-Authenticate", str(x)) for x in self.www_authenticate)
+        return headers
+
+
+class Forbidden(HTTPException):
+    """*403* `Forbidden`
+
+    Raise if the user doesn't have the permission for the requested resource
+    but was authenticated.
+    """
+
+    code = 403
+    description = (
+        "You don't have the permission to access the requested"
+        " resource. It is either read-protected or not readable by the"
+        " server."
+    )
+
+
+class NotFound(HTTPException):
+    """*404* `Not Found`
+
+    Raise if a resource does not exist and never existed.
+    """
+
+    code = 404
+    description = (
+        "The requested URL was not found on the server. If you entered"
+        " the URL manually please check your spelling and try again."
+    )
+
+
+class MethodNotAllowed(HTTPException):
+    """*405* `Method Not Allowed`
+
+    Raise if the server used a method the resource does not handle.  For
+    example `POST` if the resource is view only.  Especially useful for REST.
+
+    The first argument for this exception should be a list of allowed methods.
+    Strictly speaking the response would be invalid if you don't provide valid
+    methods in the header which you can do with that list.
+    """
+
+    code = 405
+    description = "The method is not allowed for the requested URL."
+
+    def __init__(
+        self,
+        valid_methods: t.Iterable[str] | None = None,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        """Takes an optional list of valid http methods
+        starting with werkzeug 0.3 the list will be mandatory."""
+        super().__init__(description=description, response=response)
+        self.valid_methods = valid_methods
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+  
+
+<note>Content truncated. Call the fetch tool with a start_index of 12000 to get more content.</note>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 41s</sub>
+
+### ✅ `web_fetch`
+
+**https://raw.githubusercontent.com/pallets/werkzeug/2.3.8/src/werkzeug/exceptions.py**
+
+<details>
+<summary>Arguments</summary>
+
+```json
+{
+  "url": "https://raw.githubusercontent.com/pallets/werkzeug/2.3.8/src/werkzeug/exceptions.py",
+  "max_length": 12000
+}
+```
+
+</details>
+
+<details>
+<summary>297 lines</summary>
+
+```
+Content type text/plain; charset=utf-8 cannot be simplified to markdown. Here is the raw content:
+Contents of https://raw.githubusercontent.com/pallets/werkzeug/2.3.8/src/werkzeug/exceptions.py:
+"""Implements a number of Python exceptions which can be raised from within
+a view to trigger a standard HTTP non-200 response.
+
+Usage Example
+-------------
+
+.. code-block:: python
+
+    from werkzeug.wrappers.request import Request
+    from werkzeug.exceptions import HTTPException, NotFound
+
+    def view(request):
+        raise NotFound()
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except HTTPException as e:
+            return e
+
+As you can see from this example those exceptions are callable WSGI
+applications. However, they are not Werkzeug response objects. You
+can get a response object by calling ``get_response()`` on a HTTP
+exception.
+
+Keep in mind that you may have to pass an environ (WSGI) or scope
+(ASGI) to ``get_response()`` because some errors fetch additional
+information relating to the request.
+
+If you want to hook in a different exception page to say, a 404 status
+code, you can add a second except for a specific subclass of an error:
+
+.. code-block:: python
+
+    @Request.application
+    def application(request):
+        try:
+            return view(request)
+        except NotFound as e:
+            return not_found(request)
+        except HTTPException as e:
+            return e
+
+"""
+from __future__ import annotations
+
+import typing as t
+from datetime import datetime
+
+from markupsafe import escape
+from markupsafe import Markup
+
+from ._internal import _get_environ
+
+if t.TYPE_CHECKING:
+    from _typeshed.wsgi import StartResponse
+    from _typeshed.wsgi import WSGIEnvironment
+    from .datastructures import WWWAuthenticate
+    from .sansio.response import Response
+    from .wrappers.request import Request as WSGIRequest
+    from .wrappers.response import Response as WSGIResponse
+
+
+class HTTPException(Exception):
+    """The base class for all HTTP exceptions. This exception can be called as a WSGI
+    application to render a default error page or you can catch the subclasses
+    of it independently and render nicer error messages.
+
+    .. versionchanged:: 2.1
+        Removed the ``wrap`` class method.
+    """
+
+    code: int | None = None
+    description: str | None = None
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        super().__init__()
+        if description is not None:
+            self.description = description
+        self.response = response
+
+    @property
+    def name(self) -> str:
+        """The status name."""
+        from .http import HTTP_STATUS_CODES
+
+        return HTTP_STATUS_CODES.get(self.code, "Unknown Error")  # type: ignore
+
+    def get_description(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict | None = None,
+    ) -> str:
+        """Get the description."""
+        if self.description is None:
+            description = ""
+        else:
+            description = self.description
+
+        description = escape(description).replace("\n", Markup("<br>"))
+        return f"<p>{description}</p>"
+
+    def get_body(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict | None = None,
+    ) -> str:
+        """Get the HTML body."""
+        return (
+            "<!doctype html>\n"
+            "<html lang=en>\n"
+            f"<title>{self.code} {escape(self.name)}</title>\n"
+            f"<h1>{escape(self.name)}</h1>\n"
+            f"{self.get_description(environ)}\n"
+        )
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict | None = None,
+    ) -> list[tuple[str, str]]:
+        """Get a list of headers."""
+        return [("Content-Type", "text/html; charset=utf-8")]
+
+    def get_response(
+        self,
+        environ: WSGIEnvironment | WSGIRequest | None = None,
+        scope: dict | None = None,
+    ) -> Response:
+        """Get a response object.  If one was passed to the exception
+        it's returned directly.
+
+        :param environ: the optional environ for the request.  This
+                        can be used to modify the response depending
+                        on how the request looked like.
+        :return: a :class:`Response` object or a subclass thereof.
+        """
+        from .wrappers.response import Response as WSGIResponse  # noqa: F811
+
+        if self.response is not None:
+            return self.response
+        if environ is not None:
+            environ = _get_environ(environ)
+        headers = self.get_headers(environ, scope)
+        return WSGIResponse(self.get_body(environ, scope), self.code, headers)
+
+    def __call__(
+        self, environ: WSGIEnvironment, start_response: StartResponse
+    ) -> t.Iterable[bytes]:
+        """Call the exception as WSGI application.
+
+        :param environ: the WSGI environment.
+        :param start_response: the response callable provided by the WSGI
+                               server.
+        """
+        response = t.cast("WSGIResponse", self.get_response(environ))
+        return response(environ, start_response)
+
+    def __str__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"{code} {self.name}: {self.description}"
+
+    def __repr__(self) -> str:
+        code = self.code if self.code is not None else "???"
+        return f"<{type(self).__name__} '{code}: {self.name}'>"
+
+
+class BadRequest(HTTPException):
+    """*400* `Bad Request`
+
+    Raise if the browser sends something to the application the application
+    or server cannot handle.
+    """
+
+    code = 400
+    description = (
+        "The browser (or proxy) sent a request that this server could "
+        "not understand."
+    )
+
+
+class BadRequestKeyError(BadRequest, KeyError):
+    """An exception that is used to signal both a :exc:`KeyError` and a
+    :exc:`BadRequest`. Used by many of the datastructures.
+    """
+
+    _description = BadRequest.description
+    #: Show the KeyError along with the HTTP error message in the
+    #: response. This should be disabled in production, but can be
+    #: useful in a debug mode.
+    show_exception = False
+
+    def __init__(self, arg: str | None = None, *args: t.Any, **kwargs: t.Any):
+        super().__init__(*args, **kwargs)
+
+        if arg is None:
+            KeyError.__init__(self)
+        else:
+            KeyError.__init__(self, arg)
+
+    @property  # type: ignore
+    def description(self) -> str:
+        if self.show_exception:
+            return (
+                f"{self._description}\n"
+                f"{KeyError.__name__}: {KeyError.__str__(self)}"
+            )
+
+        return self._description
+
+    @description.setter
+    def description(self, value: str) -> None:
+        self._description = value
+
+
+class ClientDisconnected(BadRequest):
+    """Internal exception that is raised if Werkzeug detects a disconnected
+    client.  Since the client is already gone at that point attempting to
+    send the error message to the client might not work and might ultimately
+    result in another exception in the server.  Mainly this is here so that
+    it is silenced by default as far as Werkzeug is concerned.
+
+    Since disconnections cannot be reliably detected and are unspecified
+    by WSGI to a large extent this might or might not be raised if a client
+    is gone.
+
+    .. versionadded:: 0.8
+    """
+
+
+class SecurityError(BadRequest):
+    """Raised if something triggers a security error.  This is otherwise
+    exactly like a bad request error.
+
+    .. versionadded:: 0.9
+    """
+
+
+class BadHost(BadRequest):
+    """Raised if the submitted host is badly formatted.
+
+    .. versionadded:: 0.11.2
+    """
+
+
+class Unauthorized(HTTPException):
+    """*401* ``Unauthorized``
+
+    Raise if the user is not authorized to access a resource.
+
+    The ``www_authenticate`` argument should be used to set the
+    ``WWW-Authenticate`` header. This is used for HTTP basic auth and
+    other schemes. Use :class:`~werkzeug.datastructures.WWWAuthenticate`
+    to create correctly formatted values. Strictly speaking a 401
+    response is invalid if it doesn't provide at least one value for
+    this header, although real clients typically don't care.
+
+    :param description: Override the default message used for the body
+        of the response.
+    :param www-authenticate: A single value, or list of values, for the
+        WWW-Authenticate header(s).
+
+    .. versionchanged:: 2.0
+        Serialize multiple ``www_authenticate`` items into multiple
+        ``WWW-Authenticate`` headers, rather than joining them
+        into a single value, for better interoperability.
+
+    .. versionchanged:: 0.15.3
+        If the ``www_authenticate`` argument is not set, the
+        ``WWW-Authenticate`` header is not set.
+
+    .. versionchanged:: 0.15.3
+        The ``response`` argument was restored.
+
+    .. versionchanged:: 0.15.1
+        ``description`` was moved back as the first argument, restoring
+         its previous position.
+
+    .. versionchanged:: 0.15.0
+        ``www_authenticate`` was added as the first argument, ahead of
+        ``description``.
+    """
+
+    code = 401
+    description = (
+        "The server could not verify that you are authorized to access"
+        " the URL requested. You either supplied the wrong credentials"
+        " (e.g. a bad password), or your browser doesn't understand"
+        " how to supply the credentials required."
+    )
+
+    def __init__(
+        self,
+        description: str | None = None,
+        response: Response | None = None,
+        www_authenticate: None | (WWWAuthenticate | t.Iterable[WWWAuthenticate]) = None,
+    ) -> None:
+        super().__init__(description, response)
+
+        from .datastructures import WWWAuthenticate
+
+        if isinstance(www_authenticate, WWWAuthenticate):
+            www_authenticate = (www_authenticate,)
+
+        self.www_authenticate = www_authenticate
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict | None = None,
+    ) -> list[tuple[str, str]]:
+        headers = super().get_headers(environ, scope)
+        if self.www_authenticate:
+            headers.extend(("WWW-Authenticate", str(x)) for x in self.www_authenticate)
+        return headers
+
+
+class Forbidden(HTTPException):
+    """*403* `Forbidden`
+
+    Raise if the user doesn't have the permission for the requested resource
+    but was authenticated.
+    """
+
+    code = 403
+    description = (
+        "You don't have the permission to access the requested"
+        " resource. It is either read-protected or not readable by the"
+        " server."
+    )
+
+
+class NotFound(HTTPException):
+    """*404* `Not Found`
+
+    Raise if a resource does not exist and never existed.
+    """
+
+    code = 404
+    description = (
+        "The requested URL was not found on the server. If you entered"
+        " the URL manually please check your spelling and try again."
+    )
+
+
+class MethodNotAllowed(HTTPException):
+    """*405* `Method Not Allowed`
+
+    Raise if the server used a method the resource does not handle.  For
+    example `POST` if the resource is view only.  Especially useful for REST.
+
+    The first argument for this exception should be a list of allowed methods.
+    Strictly speaking the response would be invalid if you don't provide valid
+    methods in the header which you can do with that list.
+    """
+
+    code = 405
+    description = "The method is not allowed for the requested URL."
+
+    def __init__(
+        self,
+        valid_methods: t.Iterable[str] | None = None,
+        description: str | None = None,
+        response: Response | None = None,
+    ) -> None:
+        """Takes an optional list of valid http methods
+        starting with werkzeug 0.3 the list will be mandatory."""
+        super().__init__(description=description, response=response)
+        self.valid_methods = valid_methods
+
+    def get_headers(
+        self,
+        environ: WSGIEnvironment | None = None,
+        scope: dict | None = None,
+    ) -> list[tuple[str, str]
+
+<note>Content truncated. Call the fetch tool with a start_index of 12000 to get more content.</note>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 54s</sub>
+
+### 💬 Copilot
+
+I confirmed the regression: older Werkzeug releases emitted a simpler, unquoted `\<html lang=en\>` header with no injected `\<body\>` wrapper. I’m running the focused exception-body tests once before patching, then I’ll restore that stable markup.
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Run focused exception tests**
+
+$ docker exec bugbash-bb3fe6d9 bash -lc "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+
+<details>
+<summary>31 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 31 items
+
+tests/test_exceptions.py::test_response_body[BadGateway] FAILED
+
+=================================== FAILURES ===================================
+________________________ test_response_body[BadGateway] ________________________
+
+cls = <class 'werkzeug.exceptions.BadGateway'>
+
+    @pytest.mark.parametrize(
+        "cls",
+        sorted(
+            (e for e in default_exceptions.values() if e.code),
+            key=lambda e: e.code,  # type: ignore
+        ),
+    )
+    def test_response_body(cls):
+        exc = cls()
+        response_body = exc.get_body()
+>       assert response_body.startswith("<!doctype html>\n<html lang=en>\n")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x7e635122de30>('<!doctype html>\n<html lang=en>\n')
+E        +    where <built-in method startswith of str object at 0x7e635122de30> = '<!doctype html>\n<html lang="en">\n<title>502 Bad Gateway</title>\n<body>\n<h1>Bad Gateway</h1>\n<p>The proxy server received an invalid response from an upstream server.</p>\n</body>\n'.startswith
+
+tests/test_exceptions.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exceptions.py::test_response_body[BadGateway] - assert False
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.17s ===============================
+<exited with exit code 1>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### 💬 Copilot
+
+The failure matches the source diff exactly: the default error page now starts with `lang="en"` and an extra `\<body\>` wrapper, while callers still depend on the long-stable old prefix. I’m reverting `get_body` to the prior markup contract.
+
+---
+
+<sub>⏱️ 1m 1s</sub>
+
+### ✅ `apply_patch`
+
+<details>
+<summary>Arguments</summary>
+
+```json
+"*** Begin Patch\n*** Update File: /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py\n@@\n         \"\"\"Get the HTML body.\"\"\"\n         return (\n             \"<!doctype html>\\n\"\n-            '<html lang=\"en\">\\n'\n+            \"<html lang=en>\\n\"\n             f\"<title>{self.code} {escape(self.name)}</title>\\n\"\n-            \"<body>\\n\"\n             f\"<h1>{escape(self.name)}</h1>\\n\"\n             f\"{self.get_description(environ)}\\n\"\n-            \"</body>\\n\"\n         )\n*** End Patch\n"
+```
+
+</details>
+
+```
+Modified 1 file(s): /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo/src/werkzeug/exceptions.py
+```
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### 💬 Copilot
+
+The patch is in. I’m rerunning the focused error-page tests and capturing the final diff.
+
+---
+
+<sub>⏱️ 1m 11s</sub>
+
+### ✅ `bash`
+
+**Run focused exception tests**
+
+$ docker exec bugbash-bb3fe6d9 bash -lc "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+
+<details>
+<summary>40 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 31 items
+
+tests/test_exceptions.py::test_response_body[BadGateway] PASSED
+tests/test_exceptions.py::test_response_body[BadRequest] PASSED
+tests/test_exceptions.py::test_response_body[Conflict] PASSED
+tests/test_exceptions.py::test_response_body[ExpectationFailed] PASSED
+tests/test_exceptions.py::test_response_body[FailedDependency] PASSED
+tests/test_exceptions.py::test_response_body[Forbidden] PASSED
+tests/test_exceptions.py::test_response_body[GatewayTimeout] PASSED
+tests/test_exceptions.py::test_response_body[Gone] PASSED
+tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] PASSED
+tests/test_exceptions.py::test_response_body[ImATeapot] PASSED
+tests/test_exceptions.py::test_response_body[InternalServerError] PASSED
+tests/test_exceptions.py::test_response_body[LengthRequired] PASSED
+tests/test_exceptions.py::test_response_body[Locked] PASSED
+tests/test_exceptions.py::test_response_body[MethodNotAllowed] PASSED
+tests/test_exceptions.py::test_response_body[MisdirectedRequest] PASSED
+tests/test_exceptions.py::test_response_body[NotAcceptable] PASSED
+tests/test_exceptions.py::test_response_body[NotFound] PASSED
+tests/test_exceptions.py::test_response_body[NotImplemented] PASSED
+tests/test_exceptions.py::test_response_body[PreconditionFailed] PASSED
+tests/test_exceptions.py::test_response_body[PreconditionRequired] PASSED
+tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] PASSED
+tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] PASSED
+tests/test_exceptions.py::test_response_body[RequestTimeout] PASSED
+tests/test_exceptions.py::test_response_body[RequestURITooLarge] PASSED
+tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] PASSED
+tests/test_exceptions.py::test_response_body[ServiceUnavailable] PASSED
+tests/test_exceptions.py::test_response_body[TooManyRequests] PASSED
+tests/test_exceptions.py::test_response_body[Unauthorized] PASSED
+tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] PASSED
+tests/test_exceptions.py::test_response_body[UnprocessableEntity] PASSED
+tests/test_exceptions.py::test_response_body[UnsupportedMediaType] PASSED
+
+============================== 31 passed in 0.08s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 9s</sub>
+
+### ✅ `bash`
+
+**Show final diff**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo && git --no-pager diff -- src/werkzeug/exceptions.py
+
+<details>
+<summary>18 lines</summary>
+
+```diff
+diff --git a/src/werkzeug/exceptions.py b/src/werkzeug/exceptions.py
+index 8f150e0..595a7c4 100644
+--- a/src/werkzeug/exceptions.py
++++ b/src/werkzeug/exceptions.py
+@@ -117,12 +117,10 @@ class HTTPException(Exception):
+         """Get the HTML body."""
+         return (
+             "<!doctype html>\n"
+-            '<html lang="en">\n'
++            "<html lang=en>\n"
+             f"<title>{self.code} {escape(self.name)}</title>\n"
+-            "<body>\n"
+             f"<h1>{escape(self.name)}</h1>\n"
+             f"{self.get_description(environ)}\n"
+-            "</body>\n"
+         )
+ 
+     def get_headers(
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 16s</sub>
+
+### 💬 Copilot
+
+Fixed the regression in `src/werkzeug/exceptions.py` by restoring the long-standing default error-page HTML prefix. `HTTPException.get_body()` now starts with:
+
+```html
+\<!doctype html\>
+\<html lang=en\>
+```
+
+and no longer injects the extra `\<body\>...\</body\>` wrapper that changed the raw markup contract after the upgrade.
+
+**Root cause:** the default error page template had been modernized to use `lang="en"` plus a `\<body\>` tag, which altered the exact HTML prefix that downstream health checks and scrapers were matching. The targeted exception-body test set now passes.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
