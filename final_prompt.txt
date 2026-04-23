@@ -1,0 +1,52 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: pallets/werkzeug
+- Local repo: /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo  (read & edit files here)
+- Docker container: bugbash-bb3fe6d9  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Error page HTML structure seems to have changed after upgrading
+
+Hi,
+
+I just upgraded werkzeug to the latest version and noticed that the HTML generated for error pages (like 404 Not Found, 400 Bad Request, etc.) looks different from what it used to be. I have a monitoring tool that scrapes our error pages to extract status information, and it started failing after the upgrade.
+
+The tool was matching the beginning of the error page to identify it as a werkzeug-generated error response, and that matching stopped working. The overall page still renders in the browser, but the markup at the top of the page has changed in some way that breaks our automated parsing.
+
+We rely on a stable error page format for a few things in our deployment pipeline — we have a health check that looks at the raw HTML of certain error responses to determine if our app is responding correctly. After upgrading, those health checks started reporting false negatives.
+
+I'm not sure what caused this — maybe a dependency update changed how the HTML is being generated? Or possibly some kind of HTML standards compliance change? The pages still look fine visually in a browser, but the raw source is definitely different from what it was before.
+
+This is kind of a pain because we have several microservices that depend on the error page format being predictable. Is this an intentional change? If so, is there any way to opt back into the old format?
+
+Thanks for looking into this!
+
+## Setup (if needed)
+```bash
+docker exec bugbash-bb3fe6d9 bash -c "cd /repo && pip install -e '.[dev]'"
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-bb3fe6d9 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-bb3fe6d9 bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_gpt-5.4_0u4_ceht/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
