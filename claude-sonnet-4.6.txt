@@ -1,0 +1,732 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `87bca074-4a9c-4f67-b971-7e696eb47bee`  
+> - **Started:** 4/23/2026, 2:04:43 AM  
+> - **Duration:** 1m 36s  
+> - **Exported:** 4/23/2026, 2:06:20 AM  
+
+---
+
+<sub>⏱️ 2s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_92a7f856.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_92a7f856.txt.**
+
+/tmp/prompt_92a7f856.txt
+
+<details>
+<summary>53 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: pallets/werkzeug
+7. - Local repo: /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo  (read & edit files here)
+8. - Docker container: bugbash-25efd7dc  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## Error page HTML structure seems to have changed after upgrading
+12. 
+13. Hi,
+14. 
+15. I just upgraded werkzeug to the latest version and noticed that the HTML generated for error pages (like 404 Not Found, 400 Bad Request, etc.) looks different from what it used to be. I have a monitoring tool that scrapes our error pages to extract status information, and it started failing after the upgrade.
+16. 
+17. The tool was matching the beginning of the error page to identify it as a werkzeug-generated error response, and that matching stopped working. The overall page still renders in the browser, but the markup at the top of the page has changed in some way that breaks our automated parsing.
+18. 
+19. We rely on a stable error page format for a few things in our deployment pipeline — we have a health check that looks at the raw HTML of certain error responses to determine if our app is responding correctly. After upgrading, those health checks started reporting false negatives.
+20. 
+21. I'm not sure what caused this — maybe a dependency update changed how the HTML is being generated? Or possibly some kind of HTML standards compliance change? The pages still look fine visually in a browser, but the raw source is definitely different from what it was before.
+22. 
+23. This is kind of a pain because we have several microservices that depend on the error page format being predictable. Is this an intentional change? If so, is there any way to opt back into the old format?
+24. 
+25. Thanks for looking into this!
+26. 
+27. ## Setup (if needed)
+28. ```bash
+29. docker exec bugbash-25efd7dc bash -c "cd /repo && pip install -e '.[dev]'"
+30. ```
+31. 
+32. ## Testing
+33. Files are bind-mounted — edits in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo are immediately visible
+34. in the container. No sync step is needed.
+35. ```bash
+36. docker exec bugbash-25efd7dc bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+37. ```
+38. 
+39. ## Workflow
+40. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo.
+41.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+42. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+43. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo.
+44. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+45.    docker exec bugbash-25efd7dc bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] -xvs"
+46. 5. **Iterate** until all tests pass.
+47. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git diff` to output the final patch.
+48. 
+49. IMPORTANT:
+50. - Only modify files necessary to fix the bug.
+51. - Do NOT refactor or change unrelated code.
+52. - Ensure ALL existing tests still pass.
+53.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `glob`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo**
+
+"src/**/*.py" in /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo
+
+<details>
+<summary>52 matches</summary>
+
+```
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/http.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/utils.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/security.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/test.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/_internal.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/_reloader.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/wsgi.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/profiler.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/dispatcher.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/proxy_fix.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/http_proxy.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/lint.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/middleware/shared_data.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/serving.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/urls.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/debug/console.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/debug/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/debug/repr.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/multipart.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/http.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/utils.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/request.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/sansio/response.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/debug/tbtools.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/local.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/formparser.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/testapp.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/user_agent.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/wrappers/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/wrappers/response.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/wrappers/request.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/structures.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/csp.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/mixins.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/cache_control.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/file_storage.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/headers.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/accept.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/auth.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/etag.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/__init__.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/map.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/exceptions.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/datastructures/range.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/matcher.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/converters.py
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/routing/rules.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 14s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py**
+
+"get_body\|get_headers\|<!DOCTYPE\|html\|HTML" (/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py)
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py**
+
+"def get_body\|def get_headers\|def response" (/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py)
+
+```
+No matches found.
+```
+
+
+---
+
+<sub>⏱️ 23s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py (lines 1-100)
+
+<details>
+<summary>100 lines</summary>
+
+```
+1. """Implements a number of Python exceptions which can be raised from within
+2. a view to trigger a standard HTTP non-200 response.
+3. 
+4. Usage Example
+5. -------------
+6. 
+7. .. code-block:: python
+8. 
+9.     from werkzeug.wrappers.request import Request
+10.     from werkzeug.exceptions import HTTPException, NotFound
+11. 
+12.     def view(request):
+13.         raise NotFound()
+14. 
+15.     @Request.application
+16.     def application(request):
+17.         try:
+18.             return view(request)
+19.         except HTTPException as e:
+20.             return e
+21. 
+22. As you can see from this example those exceptions are callable WSGI
+23. applications. However, they are not Werkzeug response objects. You
+24. can get a response object by calling ``get_response()`` on a HTTP
+25. exception.
+26. 
+27. Keep in mind that you may have to pass an environ (WSGI) or scope
+28. (ASGI) to ``get_response()`` because some errors fetch additional
+29. information relating to the request.
+30. 
+31. If you want to hook in a different exception page to say, a 404 status
+32. code, you can add a second except for a specific subclass of an error:
+33. 
+34. .. code-block:: python
+35. 
+36.     @Request.application
+37.     def application(request):
+38.         try:
+39.             return view(request)
+40.         except NotFound as e:
+41.             return not_found(request)
+42.         except HTTPException as e:
+43.             return e
+44. 
+45. """
+46. 
+47. from __future__ import annotations
+48. 
+49. import typing as t
+50. from datetime import datetime
+51. from http import HTTPStatus
+52. 
+53. from markupsafe import escape
+54. from markupsafe import Markup
+55. 
+56. from ._internal import _get_environ
+57. 
+58. if t.TYPE_CHECKING:
+59.     from _typeshed.wsgi import StartResponse
+60.     from _typeshed.wsgi import WSGIEnvironment
+61. 
+62.     from .datastructures import WWWAuthenticate
+63.     from .sansio.response import Response as SansIOResponse
+64.     from .wrappers.request import Request as WSGIRequest
+65.     from .wrappers.response import Response as WSGIResponse
+66. 
+67. 
+68. class HTTPException(Exception):
+69.     """The base class for all HTTP exceptions. This exception can be called as a WSGI
+70.     application to render a default error page or you can catch the subclasses
+71.     of it independently and render nicer error messages.
+72. 
+73.     .. versionchanged:: 2.1
+74.         Removed the ``wrap`` class method.
+75.     """
+76. 
+77.     code: int | None = None
+78.     description: str | None = None
+79. 
+80.     def __init__(
+81.         self,
+82.         description: str | None = None,
+83.         response: SansIOResponse | None = None,
+84.     ) -> None:
+85.         super().__init__()
+86.         if description is not None:
+87.             self.description = description
+88.         self.response = response
+89. 
+90.     @property
+91.     def name(self) -> str:
+92.         """The status name."""
+93.         try:
+94.             return HTTPStatus(self.code or 0).phrase
+95.         except ValueError:
+96.             return "Unknown"
+97. 
+98.     def get_description(
+99.         self,
+100.         environ: WSGIEnvironment | None = None,
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 26s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py (lines 100-200)
+
+<details>
+<summary>101 lines</summary>
+
+```
+100.         environ: WSGIEnvironment | None = None,
+101.         scope: dict[str, t.Any] | None = None,
+102.     ) -> str:
+103.         """Get the description."""
+104.         if self.description is None:
+105.             description = ""
+106.         else:
+107.             description = self.description
+108. 
+109.         description = escape(description).replace("\n", Markup("<br>"))
+110.         return f"<p>{description}</p>"
+111. 
+112.     def get_body(
+113.         self,
+114.         environ: WSGIEnvironment | None = None,
+115.         scope: dict[str, t.Any] | None = None,
+116.     ) -> str:
+117.         """Get the HTML body."""
+118.         return (
+119.             "<!doctype html>\n"
+120.             '<html lang="en">\n'
+121.             f"<title>{self.code} {escape(self.name)}</title>\n"
+122.             "<body>\n"
+123.             f"<h1>{escape(self.name)}</h1>\n"
+124.             f"{self.get_description(environ)}\n"
+125.             "</body>\n"
+126.         )
+127. 
+128.     def get_headers(
+129.         self,
+130.         environ: WSGIEnvironment | None = None,
+131.         scope: dict[str, t.Any] | None = None,
+132.     ) -> list[tuple[str, str]]:
+133.         """Get a list of headers."""
+134.         return [("Content-Type", "text/html; charset=utf-8")]
+135. 
+136.     @t.overload
+137.     def get_response(
+138.         self,
+139.         environ: WSGIEnvironment | WSGIRequest | None = ...,
+140.         scope: None = None,
+141.     ) -> WSGIResponse: ...
+142.     @t.overload
+143.     def get_response(
+144.         self,
+145.         environ: None = None,
+146.         scope: dict[str, t.Any] = ...,
+147.     ) -> SansIOResponse: ...
+148.     def get_response(
+149.         self,
+150.         environ: WSGIEnvironment | WSGIRequest | None = None,
+151.         scope: dict[str, t.Any] | None = None,
+152.     ) -> WSGIResponse | SansIOResponse:
+153.         """Get a response object.
+154. 
+155.         :param environ: A WSGI environ dict or request object. If given, may be
+156.             used to customize the response based on the request.
+157.         :param scope: An ASGI scope dict. If given, may be used to customize the
+158.             response based on the request.
+159.         :return: A WSGI :class:`werkzeug.wrappers.Response` if called without
+160.             arguments or with ``environ``. A sans-IO
+161.             :class:`werkzeug.sansio.Response` for ASGI if called with
+162.             ``scope``.
+163.         """
+164.         from .wrappers.response import Response
+165. 
+166.         if self.response is not None:
+167.             return self.response
+168.         if environ is not None:
+169.             environ = _get_environ(environ)
+170.         headers = self.get_headers(environ, scope)
+171.         return Response(self.get_body(environ, scope), self.code, headers)
+172. 
+173.     def __call__(
+174.         self, environ: WSGIEnvironment, start_response: StartResponse
+175.     ) -> t.Iterable[bytes]:
+176.         """Call the exception as WSGI application.
+177. 
+178.         :param environ: the WSGI environment.
+179.         :param start_response: the response callable provided by the WSGI
+180.                                server.
+181.         """
+182.         response = self.get_response(environ)
+183.         return response(environ, start_response)
+184. 
+185.     def __str__(self) -> str:
+186.         code = self.code if self.code is not None else "???"
+187.         return f"{code} {self.name}: {self.description}"
+188. 
+189.     def __repr__(self) -> str:
+190.         code = self.code if self.code is not None else "???"
+191.         return f"<{type(self).__name__} '{code}: {self.name}'>"
+192. 
+193. 
+194. class BadRequest(HTTPException):
+195.     """*400* `Bad Request`
+196. 
+197.     Raise if the browser sends something to the application the application
+198.     or server cannot handle.
+199.     """
+200.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 32s</sub>
+
+### ✅ `bash`
+
+**Check recent git history**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager log --oneline -10
+
+```
+ca977a4 (HEAD -> main) Buggy baseline (mutation applied)
+4eb58d7 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 35s</sub>
+
+### ✅ `bash`
+
+**See the buggy mutation**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager diff HEAD~1 HEAD -- src/werkzeug/exceptions.py
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 38s</sub>
+
+### ✅ `bash`
+
+**See what changed in mutation**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager diff HEAD~1 HEAD
+
+```
+
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 42s</sub>
+
+### ✅ `bash`
+
+**Show HEAD commit details**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager show --stat HEAD
+
+<details>
+<summary>5 lines</summary>
+
+```
+commit ca977a4ced22a14e211267944c4c58efd8c0c428 (HEAD -> main)
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 02:04:17 2026 +0000
+
+    Buggy baseline (mutation applied)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 47s</sub>
+
+### ✅ `bash`
+
+**Show files in HEAD commit**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager show HEAD --name-only
+
+<details>
+<summary>5 lines</summary>
+
+```
+commit ca977a4ced22a14e211267944c4c58efd8c0c428 (HEAD -> main)
+Author: Copilot CLI <copilot-cli@github.com>
+Date:   Thu Apr 23 02:04:17 2026 +0000
+
+    Buggy baseline (mutation applied)
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Check all git history**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager log --all --oneline
+
+```
+ca977a4 (HEAD -> main) Buggy baseline (mutation applied)
+4eb58d7 Initial commit
+<exited with exit code 0>
+```
+
+
+---
+
+<sub>⏱️ 56s</sub>
+
+### ✅ `bash`
+
+**Run failing test to see expected vs actual**
+
+$ docker exec bugbash-25efd7dc bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[NotFound] -xvs 2>&1 | tail -50"
+
+<details>
+<summary>31 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 1 item
+
+tests/test_exceptions.py::test_response_body[NotFound] FAILED
+
+=================================== FAILURES ===================================
+_________________________ test_response_body[NotFound] _________________________
+
+cls = <class 'werkzeug.exceptions.NotFound'>
+
+    @pytest.mark.parametrize(
+        "cls",
+        sorted(
+            (e for e in default_exceptions.values() if e.code),
+            key=lambda e: e.code,  # type: ignore
+        ),
+    )
+    def test_response_body(cls):
+        exc = cls()
+        response_body = exc.get_body()
+>       assert response_body.startswith("<!doctype html>\n<html lang=en>\n")
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0x71857435f870>('<!doctype html>\n<html lang=en>\n')
+E        +    where <built-in method startswith of str object at 0x71857435f870> = '<!doctype html>\n<html lang="en">\n<title>404 Not Found</title>\n<body>\n<h1>Not Found</h1>\n<p>The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.</p>\n</body>\n'.startswith
+
+tests/test_exceptions.py:170: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_exceptions.py::test_response_body[NotFound] - assert False
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+============================== 1 failed in 0.17s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### 💬 Copilot
+
+The test expects `\<html lang=en\>` (without quotes) but the code produces `\<html lang="en"\>` (with quotes). The mutation added quotes around the attribute value.
+
+---
+
+<sub>⏱️ 1m 13s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py.**
+
+/tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py
+
+```
+File /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo/src/werkzeug/exceptions.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 1m 17s</sub>
+
+### ✅ `bash`
+
+**Run tests to verify fix**
+
+$ docker exec bugbash-25efd7dc bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[InternalServerError] -xvs 2>&1 | tail -20"
+
+<details>
+<summary>13 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collecting ... collected 4 items
+
+tests/test_exceptions.py::test_response_body[BadGateway] PASSED
+tests/test_exceptions.py::test_response_body[BadRequest] PASSED
+tests/test_exceptions.py::test_response_body[NotFound] PASSED
+tests/test_exceptions.py::test_response_body[InternalServerError] PASSED
+
+============================== 4 passed in 0.05s ===============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 27s</sub>
+
+### ✅ `bash`
+
+**Run all required tests**
+
+$ docker exec bugbash-25efd7dc bash -c "cd /repo && python3 -m pytest tests/test_exceptions.py::test_response_body[BadGateway] tests/test_exceptions.py::test_response_body[BadRequest] tests/test_exceptions.py::test_response_body[Conflict] tests/test_exceptions.py::test_response_body[ExpectationFailed] tests/test_exceptions.py::test_response_body[FailedDependency] tests/test_exceptions.py::test_response_body[Forbidden] tests/test_exceptions.py::test_response_body[GatewayTimeout] tests/test_exceptions.py::test_response_body[Gone] tests/test_exceptions.py::test_response_body[HTTPVersionNotSupported] tests/test_exceptions.py::test_response_body[ImATeapot] tests/test_exceptions.py::test_response_body[InternalServerError] tests/test_exceptions.py::test_response_body[LengthRequired] tests/test_exceptions.py::test_response_body[Locked] tests/test_exceptions.py::test_response_body[MethodNotAllowed] tests/test_exceptions.py::test_response_body[MisdirectedRequest] tests/test_exceptions.py::test_response_body[NotAcceptable] tests/test_exceptions.py::test_response_body[NotFound] tests/test_exceptions.py::test_response_body[NotImplemented] tests/test_exceptions.py::test_response_body[PreconditionFailed] tests/test_exceptions.py::test_response_body[PreconditionRequired] tests/test_exceptions.py::test_response_body[RequestEntityTooLarge] tests/test_exceptions.py::test_response_body[RequestHeaderFieldsTooLarge] tests/test_exceptions.py::test_response_body[RequestTimeout] tests/test_exceptions.py::test_response_body[RequestURITooLarge] tests/test_exceptions.py::test_response_body[RequestedRangeNotSatisfiable] tests/test_exceptions.py::test_response_body[ServiceUnavailable] tests/test_exceptions.py::test_response_body[TooManyRequests] tests/test_exceptions.py::test_response_body[Unauthorized] tests/test_exceptions.py::test_response_body[UnavailableForLegalReasons] tests/test_exceptions.py::test_response_body[UnprocessableEntity] tests/test_exceptions.py::test_response_body[UnsupportedMediaType] 2>&1 | tail -10"
+
+<details>
+<summary>9 lines</summary>
+
+```
+============================= test session starts ==============================
+platform linux -- Python 3.10.20, pytest-9.0.2, pluggy-1.6.0
+rootdir: /repo
+configfile: pyproject.toml
+plugins: timeout-2.4.0, anyio-4.12.1
+collected 31 items
+
+tests/test_exceptions.py ...............................                 [100%]
+
+============================== 31 passed in 0.07s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 31s</sub>
+
+### 💬 Copilot
+
+All 31 tests pass. 
+
+**Root cause**: The mutation changed `\<html lang=en\>` to `\<html lang="en"\>` in `get_body()` in `exceptions.py`. While both are valid HTML, tools depending on the exact format (no quotes around attribute value) broke. The fix reverts the attribute back to `lang=en`.
+
+---
+
+<sub>⏱️ 1m 32s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__werkzeug__error-page-html-structure__api-contract__fd19a111_claude-sonnet-4.6_taxs79dq/repo && git --no-pager diff
+
+<details>
+<summary>14 lines</summary>
+
+```diff
+diff --git a/src/werkzeug/exceptions.py b/src/werkzeug/exceptions.py
+index 8f150e0..1bc86f1 100644
+--- a/src/werkzeug/exceptions.py
++++ b/src/werkzeug/exceptions.py
+@@ -117,7 +117,7 @@ class HTTPException(Exception):
+         """Get the HTML body."""
+         return (
+             "<!doctype html>\n"
+-            '<html lang="en">\n'
++            "<html lang=en>\n"
+             f"<title>{self.code} {escape(self.name)}</title>\n"
+             "<body>\n"
+             f"<h1>{escape(self.name)}</h1>\n"
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
